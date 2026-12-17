@@ -16,6 +16,9 @@ def get_db():
             current_app.config["DATABASE"], detect_types=sqlite3.PARSE_DECLTYPES
         )
         g.db.row_factory = sqlite3.Row
+        # SQLite ignores foreign keys, including ON DELETE CASCADE,
+        # unless they are enabled for each connection
+        g.db.execute("PRAGMA foreign_keys = ON")
 
     return g.db
 
