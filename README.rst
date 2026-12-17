@@ -1,68 +1,49 @@
-Flaskr
-======
+Flaskr с историей редактирования публикаций
+===========================================
 
-The basic blog app built in the Flask `tutorial`_.
+Учебный блог Flaskr из руководства Flask, дополненный модулем истории
+редактирования. Исходное приложение взято из репозитория `pallets/flask`_
+(каталог ``examples/tutorial``), лицензия исходного проекта сохранена в файле
+``LICENSE.txt``.
 
-.. _tutorial: https://flask.palletsprojects.com/tutorial/
-
-
-Install
--------
-
-**Be sure to use the same version of the code as the version of the docs
-you're reading.** You probably want the latest tagged version, but the
-default Git version is the main branch. ::
-
-    # clone the repository
-    $ git clone https://github.com/pallets/flask
-    $ cd flask
-    # checkout the correct version
-    $ git tag  # shows the tagged versions
-    $ git checkout latest-tag-found-above
-    $ cd examples/tutorial
-
-Create a virtualenv and activate it::
-
-    $ python3 -m venv .venv
-    $ . .venv/bin/activate
-
-Or on Windows cmd::
-
-    $ py -3 -m venv .venv
-    $ .venv\Scripts\activate.bat
-
-Install Flaskr::
-
-    $ pip install -e .
-
-Or if you are using the main branch, install Flask from source before
-installing Flaskr::
-
-    $ pip install -e ../..
-    $ pip install -e .
+.. _pallets/flask: https://github.com/pallets/flask/tree/main/examples/tutorial
 
 
-Run
----
+Что делает модуль
+-----------------
+
+* Перед изменением статьи сохраняет её прежние заголовок и текст, дату
+  изменения и идентификатор публикации в таблицу ``post_history``.
+* Не создаёт запись, если заголовок и текст не изменились.
+* Показывает автору список старых версий: ``/<id>/history``.
+* Показывает автору одну старую версию: ``/<id>/history/<version_id>``.
+* Удаляет историю вместе со статьёй.
+
+Код модуля находится в ``flaskr/history.py``, маршруты - в ``flaskr/blog.py``,
+тесты - в ``tests/test_history.py``.
+
+
+Установка и запуск (Windows)
+----------------------------
 
 .. code-block:: text
 
-    $ flask --app flaskr init-db
-    $ flask --app flaskr run --debug
+    > git clone https://github.com/AloNe81687345/flaskr-history
+    > cd flaskr-history
+    > py -3 -m venv .venv
+    > .venv\Scripts\activate
+    > pip install -e .[test]
+    > flask --app flaskr init-db
+    > flask --app flaskr run --debug
 
-Open http://127.0.0.1:5000 in a browser.
+Приложение откроется по адресу http://127.0.0.1:5000.
+
+Команда ``init-db`` создаёт таблицы заново и удаляет все имеющиеся данные.
 
 
-Test
-----
+Тесты
+-----
 
-::
+.. code-block:: text
 
-    $ pip install '.[test]'
-    $ pytest
-
-Run with coverage report::
-
-    $ coverage run -m pytest
-    $ coverage report
-    $ coverage html  # open htmlcov/index.html in a browser
+    > pytest
