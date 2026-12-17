@@ -9,6 +9,8 @@ from werkzeug.exceptions import abort
 
 from .auth import login_required
 from .db import get_db
+from .history import get_version
+from .history import get_versions
 from .history import save_version
 
 bp = Blueprint("blog", __name__)
@@ -110,6 +112,27 @@ def update(id):
             return redirect(url_for("blog.index"))
 
     return render_template("blog/update.html", post=post)
+
+
+@bp.route("/<int:id>/history")
+@login_required
+def history(id):
+    """Show the previous versions of a post to its author."""
+    post = get_post(id)
+    return render_template("blog/history.html", post=post, versions=get_versions(id))
+
+
+@bp.route("/<int:id>/history/<int:version_id>")
+@login_required
+def version(id, version_id):
+    """Show one previous version of a post to its author."""
+    post = get_post(id)
+    version = get_version(id, version_id)
+
+    if version is None:
+        abort(404, f"Post id {id} doesn't have version id {version_id}.")
+
+    return render_template("blog/version.html", post=post, version=version)
 
 
 @bp.route("/<int:id>/delete", methods=("POST",))

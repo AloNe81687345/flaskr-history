@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Previous version of "{{ post['title'] }}"{% endblock %}</h1>
+  <a class="action" href="{{ url_for('blog.history', id=post['id']) }}">History</a>
+{% endblock %}
+
+{% block content %}
+  <article class="post">
+    <header>
+      <div>
+        <h1>{{ version['title'] }}</h1>
+        <div class="about">replaced on {{ version['changed_at'].strftime('%Y-%m-%d %H:%M:%S') }} UTC</div>
+      </div>
+    </header>
+    <p class="body">{{ version['body'] }}</p>
+  </article>
+{% endblock %}

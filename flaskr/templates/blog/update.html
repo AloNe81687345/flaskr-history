@@ -2,6 +2,7 @@
 
 {% block header %}
   <h1>{% block title %}Edit "{{ post['title'] }}"{% endblock %}</h1>
+  <a class="action" href="{{ url_for('blog.history', id=post['id']) }}">History</a>
 {% endblock %}
 
 {% block content %}
